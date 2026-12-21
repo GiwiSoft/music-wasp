@@ -1,3 +1,10 @@
+// Release builds are a GUI app: Windows should not create a console window
+// when the executable is launched from Explorer. The CLI keeps its console.
+#![cfg_attr(
+    all(target_os = "windows", not(debug_assertions)),
+    windows_subsystem = "windows"
+)]
+
 use musicwasp_gui::app::App;
 use musicwasp_gui::{icons, settings::Settings, theme};
 
